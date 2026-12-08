@@ -9,6 +9,15 @@ import { join } from "node:path";
 const LINE =
   "Please select every bicycle, including the 2 pixels of handlebar. Your tickets expire in 19 seconds. No rush.";
 
+// The three load-bearing specifics, named so the gates below read as
+// the joke's anatomy rather than string trivia: the polite opening
+// instruction, the pedantry it fusses over, the deadline it imposes,
+// and the fake-polite sting it lands on.
+const OPENING_INSTRUCTION = "Please select";
+const PEDANTRY = "2 pixels";
+const DEADLINE = "19 seconds";
+const STING = "No rush.";
+
 function codePoints(text: string): number {
   return [...text].length;
 }
@@ -30,16 +39,16 @@ function validate(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry.txt must be a single line");
   }
-  if (!text.startsWith("Please select")) {
+  if (!text.startsWith(OPENING_INSTRUCTION)) {
     throw new Error("entry.txt must open as the CAPTCHA's own instruction");
   }
-  if (!text.includes("2 pixels")) {
+  if (!text.includes(PEDANTRY)) {
     throw new Error("entry.txt must keep its quantified pedantry (2 pixels)");
   }
-  if (!text.includes("19 seconds")) {
+  if (!text.includes(DEADLINE)) {
     throw new Error("entry.txt must keep its quantified deadline (19 seconds)");
   }
-  if (!text.endsWith("No rush.")) {
+  if (!text.endsWith(STING)) {
     throw new Error("entry.txt must land its sting in the final words");
   }
 }
